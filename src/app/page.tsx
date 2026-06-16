@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -108,6 +108,53 @@ export default function HomePage() {
     "Node.js", "Express.js", "MongoDB", "PostgreSQL", "MySQL", "Git & GitHub", "Figma", "VS Code", "Vercel"
   ];
 
+  const heroTextPrefix = "Building Modern Websites That Help ";
+  const heroTextHighlight = "Businesses Grow";
+  const heroText = heroTextPrefix + heroTextHighlight;
+  const [typedText, setTypedText] = useState("");
+  const [typingTrigger, setTypingTrigger] = useState(0);
+  const [showCursor, setShowCursor] = useState(true);
+  const scrollDirRef = useRef<"down" | "up">("down");
+
+  useEffect(() => {
+    let index = 0;
+    setTypedText("");
+    setShowCursor(true);
+
+    const interval = window.setInterval(() => {
+      if (index < heroText.length) {
+        setTypedText((prev) => prev + heroText.charAt(index));
+        index += 1;
+      } else {
+        window.clearInterval(interval);
+        setTimeout(() => setShowCursor(false), 800);
+      }
+    }, 55);
+
+    return () => window.clearInterval(interval);
+  }, [typingTrigger]);
+
+  useEffect(() => {
+    setTypingTrigger((prev) => prev + 1);
+
+    let lastY = window.scrollY;
+
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      const newDirection = currentY > lastY ? "down" : "up";
+
+      if (newDirection !== scrollDirRef.current) {
+        scrollDirRef.current = newDirection;
+        setTypingTrigger((prev) => prev + 1);
+      }
+
+      lastY = currentY;
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   const triggerInquiry = () => {
     window.dispatchEvent(new Event("open-inquiry-modal"));
   };
@@ -135,10 +182,22 @@ export default function HomePage() {
             transition={{ delay: 0.1 }}
             className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight font-heading text-foreground leading-tight"
           >
-            Building Modern Websites That Help{" "}
-            <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-              Businesses Grow
-            </span>
+            {(() => {
+              const typedPrefix = heroText.slice(0, Math.min(typedText.length, heroTextPrefix.length));
+              const typedHighlight = typedText.length > heroTextPrefix.length
+                ? heroText.slice(heroTextPrefix.length, typedText.length)
+                : "";
+
+              return (
+                <>
+                  {typedPrefix}
+                  <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                    {typedHighlight}
+                  </span>
+                </>
+              );
+            })()}
+            <span className={`inline-block w-[1px] h-[1.1em] bg-foreground ml-1 ${showCursor ? "animate-pulse opacity-100" : "opacity-0"}`} />
           </motion.h1>
 
           {/* Subheading */}
@@ -194,13 +253,18 @@ export default function HomePage() {
         {/* Hero Visual Mockups */}
         <div className="lg:col-span-5 relative flex justify-center">
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, scale: 0.9, rotate: -2 }}
+            animate={{ opacity: 1, scale: 1, rotate: 0 }}
             transition={{ duration: 0.6 }}
             className="relative w-72 h-72 md:w-80 md:h-80 rounded-3xl overflow-hidden glass border-2 border-card-border p-3 shadow-2xl"
           >
             {/* Inner avatar background */}
-            <div className="w-full h-full rounded-2xl overflow-hidden relative bg-gradient-to-br from-primary/20 via-accent/20 to-background">
+            <motion.div
+              initial={{ y: 0, rotate: 0 }}
+              animate={{ y: [0, -8, 0, -5, 0], rotate: [0, -1.5, 0, 1, 0] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+              className="w-full h-full rounded-2xl overflow-hidden relative bg-gradient-to-br from-primary/20 via-accent/20 to-background"
+            >
               <img
                 src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&h=400&q=80"
                 alt="Professional developer profile"
@@ -223,7 +287,7 @@ export default function HomePage() {
                   <Star className="w-3.5 h-3.5 fill-current" />
                 </div>
               </div>
-            </div>
+            </motion.div>
           </motion.div>
 
           {/* Decorative shapes */}
