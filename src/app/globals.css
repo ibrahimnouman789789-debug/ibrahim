@@ -3,23 +3,23 @@
 :root {
   --background: #f8fafc;
   --foreground: #0f172a;
-  
+
   --card-bg: rgba(255, 255, 255, 0.7);
   --card-border: rgba(15, 23, 42, 0.06);
-  
+
   --primary: #4f46e5;
   --primary-glow: rgba(79, 70, 229, 0.12);
   --primary-hover: #4338ca;
-  
+
   --accent: #0ea5e9;
   --accent-glow: rgba(14, 165, 233, 0.12);
   --accent-hover: #0284c7;
-  
+
   --muted: #64748b;
   --muted-bg: #f1f5f9;
-  
+
   --nav-bg: rgba(248, 250, 252, 0.75);
-  
+
   --glow-opacity: 0.15;
   --font-heading: 'Outfit', var(--font-sans);
   --font-body: 'Inter', var(--font-sans);
@@ -28,23 +28,23 @@
 .dark {
   --background: #030712;
   --foreground: #f9fafb;
-  
+
   --card-bg: rgba(11, 15, 26, 0.65);
   --card-border: rgba(255, 255, 255, 0.05);
-  
+
   --primary: #6366f1;
   --primary-glow: rgba(99, 102, 241, 0.25);
   --primary-hover: #4f46e5;
-  
+
   --accent: #22d3ee;
   --accent-glow: rgba(34, 211, 238, 0.25);
   --accent-hover: #06b6d4;
-  
+
   --muted: #9ca3af;
   --muted-bg: #111827;
-  
+
   --nav-bg: rgba(3, 7, 18, 0.75);
-  
+
   --glow-opacity: 0.3;
 }
 
@@ -62,7 +62,7 @@
   --color-muted: var(--muted);
   --color-muted-bg: var(--muted-bg);
   --color-nav-bg: var(--nav-bg);
-  
+
   --font-heading: var(--font-heading);
   --font-body: var(--font-body);
 }
@@ -79,7 +79,12 @@ body {
   overflow-x: hidden;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-heading);
   letter-spacing: -0.02em;
 }
@@ -142,9 +147,12 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Animation utilities */
 @keyframes float {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0px) rotate(0deg);
   }
+
   50% {
     transform: translateY(-10px) rotate(3deg);
   }

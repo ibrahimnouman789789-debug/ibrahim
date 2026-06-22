@@ -1,0 +1,28 @@
+{
+  "contacts": [],
+  "inquiries": [
+    {
+      "name": "ibrahim",
+      "email": "ibrahim@gmail.com",
+      "description": "shoes",
+      "budgetRange": "$3,000 - $5,000",
+      "timeline": "Urgent (< 2 weeks)",
+      "fileName": "",
+      "additionalRequirements": "i want a good website for shoes ",
+      "id": "kntmfy4",
+      "submittedAt": "2026-06-22T13:43:22.988Z"
+    },
+    {
+      "name": "koduu",
+      "email": "koduu@gmail.com",
+      "description": "lalalalakl",
+      "budgetRange": "$3,000 - $5,000",
+      "timeline": "Flexible (1 - 2 months)",
+      "fileName": "",
+      "additionalRequirements": "goodd koduuuu",
+      "id": "c6rv57e",
+      "submittedAt": "2026-06-22T14:38:14.735Z"
+    }
+  ],
+  "newsletter": []
+}

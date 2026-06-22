@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { ThemeProvider } from "@/context/ThemeContext";
 import Header from "./Header";
 import Footer from "./Footer";
@@ -11,7 +12,10 @@ import LoadingScreen from "../ui/LoadingScreen";
 import { SITE } from "@/lib/site";
 
 export default function AppWrapper({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   const [isInquiryOpen, setIsInquiryOpen] = useState(false);
+
+  const isDashboard = pathname?.startsWith("/dashboard");
 
   useEffect(() => {
     const handleOpenInquiry = () => {
@@ -25,7 +29,7 @@ export default function AppWrapper({ children }: { children: React.ReactNode }) 
   return (
     <ThemeProvider>
       <LoadingScreen />
-      
+
       {/* Main layout wrapper */}
       <div className="min-h-screen flex flex-col relative bg-background text-foreground">
         <a
@@ -41,17 +45,17 @@ export default function AppWrapper({ children }: { children: React.ReactNode }) 
           <div className="absolute bottom-[20%] right-[-10%] w-[600px] h-[600px] rounded-full bg-accent/5 dark:bg-accent/10 blur-[150px] animate-pulse [animation-duration:15s]" />
         </div>
 
-        {/* Global sticky header */}
-        <Header />
+        {/* Global sticky header - hidden on dashboard */}
+        {!isDashboard && <Header />}
 
         {/* Page Content */}
-        <main id="main-content" className="flex-grow pt-24 z-10 relative">{children}</main>
+        <main id="main-content" className={`flex-grow z-10 relative ${!isDashboard ? "pt-24" : ""}`}>{children}</main>
 
-        {/* Global footer */}
-        <Footer />
+        {/* Global footer - hidden on dashboard */}
+        {!isDashboard && <Footer />}
 
-        {/* Global widgets */}
-        <LiveChat />
+        {/* Global widgets - hidden on dashboard */}
+        {!isDashboard && <LiveChat />}
         <BackToTop />
         <InquiryModal isOpen={isInquiryOpen} onClose={() => setIsInquiryOpen(false)} />
       </div>

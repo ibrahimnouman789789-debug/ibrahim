@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { MessageSquare, X, Send, Bot, Check, Sparkles } from "lucide-react";
+import { MessageSquare, X, Bot, Sparkles } from "lucide-react";
 
 interface Message {
   sender: "bot" | "user";
@@ -96,7 +96,7 @@ export default function LiveChat() {
         aria-label="Toggle live chat"
       >
         {isOpen ? <X className="w-6 h-6" /> : <MessageSquare className="w-6 h-6" />}
-        
+
         {/* Unread badge */}
         {!isOpen && unreadCount > 0 && (
           <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center border border-background">
@@ -152,11 +152,10 @@ export default function LiveChat() {
                     )}
                     <div>
                       <div
-                        className={`p-3 rounded-2xl text-xs leading-relaxed ${
-                          msg.sender === "user"
+                        className={`p-3 rounded-2xl text-xs leading-relaxed ${msg.sender === "user"
                             ? "bg-primary text-white rounded-tr-none"
                             : "glass border border-card-border text-foreground rounded-tl-none"
-                        }`}
+                          }`}
                       >
                         {msg.text}
                       </div>

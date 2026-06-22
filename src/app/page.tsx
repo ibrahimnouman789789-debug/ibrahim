@@ -5,14 +5,11 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
-  Download,
-  Globe,
   Star,
   Layers,
   ShoppingBag,
   Cpu,
   Code2,
-  CheckCircle,
   Briefcase,
   Users,
   Award,
@@ -272,7 +269,7 @@ export default function HomePage() {
               />
               {/* Overlay elements */}
               <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent" />
-              
+
               {/* Floating badges */}
               <div className="absolute bottom-4 left-4 right-4 glass p-3.5 rounded-xl border border-card-border flex justify-between items-center text-xs">
                 <div>

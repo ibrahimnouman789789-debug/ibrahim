@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Send, CheckCircle2, MessageCircle } from "lucide-react";
 import { LinkedinIcon, GithubIcon } from "../ui/Icons";
-import Button from "../ui/Button";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
@@ -58,7 +57,7 @@ export default function Footer() {
           <div className="space-y-3 max-w-md">
             <h4 className="text-xs font-bold uppercase tracking-wider text-foreground">Subscribe to my newsletter</h4>
             <p className="text-xs text-muted">Weekly coding tutorials, freelancing strategies, and conversion blueprints.</p>
-            
+
             {isSubscribed ? (
               <div className="flex items-center gap-2 text-emerald-500 text-sm font-semibold bg-emerald-500/10 p-3 rounded-xl border border-emerald-500/20 max-w-sm">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
@@ -88,7 +87,7 @@ export default function Footer() {
         </div>
 
         {/* Navigation Grid Links */}
-        <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
+        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-8">
           {/* Sitemap */}
           <div className="space-y-4">
             <h4 className="text-xs font-bold uppercase tracking-wider text-foreground">Sitemap</h4>
@@ -101,7 +100,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Hire Me Profiles */}
+          {/* Freelance Profiles */}
           <div className="space-y-4">
             <h4 className="text-xs font-bold uppercase tracking-wider text-foreground">Freelance Profiles</h4>
             <ul className="space-y-2.5 text-xs text-muted">
@@ -129,7 +128,7 @@ export default function Footer() {
           </div>
 
           {/* Contact Methods */}
-          <div className="space-y-4 col-span-2 sm:col-span-1">
+          <div className="space-y-4">
             <h4 className="text-xs font-bold uppercase tracking-wider text-foreground">Direct Lines</h4>
             <ul className="space-y-2.5 text-xs text-muted">
               <li>
@@ -157,8 +156,7 @@ export default function Footer() {
         <div>
           © {new Date().getFullYear()} Ibrahim Studio. Built with Next.js, React, Tailwind CSS, & Framer Motion.
         </div>
-        
-        {/* Social Icons */}
+
         <div className="flex gap-4">
           <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="hover:text-foreground transition-colors" aria-label="LinkedIn">
             <LinkedinIcon className="w-4 h-4" />

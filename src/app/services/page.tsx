@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Check, HelpCircle, ChevronDown, ChevronUp, Star, Calendar, Clock, ArrowRight } from "lucide-react";
+import { Check, ChevronDown, ChevronUp, Clock, ArrowRight } from "lucide-react";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -20,7 +20,7 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
         <span>{question}</span>
         {isOpen ? <ChevronUp className="w-4 h-4 shrink-0" /> : <ChevronDown className="w-4 h-4 shrink-0" />}
       </button>
-      
+
       {isOpen && (
         <div className="text-xs md:text-sm text-muted leading-relaxed pt-2 pb-4 pr-6">
           {answer}
@@ -50,11 +50,10 @@ export default function ServicesPage() {
             <Card
               key={idx}
               hoverGlow={pkg.popular}
-              className={`flex flex-col justify-between p-8 relative ${
-                pkg.popular
+              className={`flex flex-col justify-between p-8 relative ${pkg.popular
                   ? "border-primary bg-primary/5 dark:bg-primary/5 lg:-translate-y-4 shadow-xl"
                   : "bg-card-bg/25 border-card-border"
-              }`}
+                }`}
             >
               {/* Popular Tag badge */}
               {pkg.popular && (
@@ -76,7 +75,7 @@ export default function ServicesPage() {
                 <p className="text-xs text-muted leading-relaxed pt-2">
                   {pkg.description}
                 </p>
-                
+
                 <div className="h-px bg-card-border my-6" />
 
                 {/* Features List */}
